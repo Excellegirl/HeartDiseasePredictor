@@ -1,3 +1,7 @@
+"""
+Deep Tabular Neural Sub-Network Architecture Block.
+Implements regularized dense layers to compute structural feature embeddings.
+"""
 import tensorflow as tf
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, Dense, BatchNormalization, Dropout
@@ -8,7 +12,10 @@ class ClinicalNeuralNetwork:
         self.input_dimension = input_dimension
 
     def construct_network(self, return_embedding=False):
-
+        """
+        Constructs the clinical neural network branch.
+        Set return_embedding=True to isolate features for late multi-modal fusion.
+        """
         input_layer = Input(shape=(self.input_dimension,), name="Tabular_Input_Channel")
 
         # First Dense Layer Block
