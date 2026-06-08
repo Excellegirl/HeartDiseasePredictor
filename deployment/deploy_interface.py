@@ -1,13 +1,18 @@
 """
 Hugging Face Production Runtime Wrapper.
-Copies the interface setup to handle application entry points smoothly.
+Uses clean top-level paths to completely eliminate circular naming loops.
 """
 import os
 import sys
 
-# Add the project root to the system path to handle relative module references cleanly
-sys.path.append(os.path.abspath(os.path.dirname(__file__)))
+# Compute root project directory absolute path
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 
+# Insert project root at the very front of the path lookup array
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+# Import the interface runtime assembly safely from the app folder package
 from app.application_interface import interface_assembly
 
 if __name__ == "__main__":
