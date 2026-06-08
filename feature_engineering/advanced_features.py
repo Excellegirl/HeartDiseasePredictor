@@ -7,7 +7,7 @@ import numpy as np
 
 class ClinicalFeatureEngineer:
     def __init__(self):
-        # Explicit 21-feature mapping matching the BRFSS2015 indicator topology
+        # Full explicit 21-feature mapping matching the BRFSS2015 indicator topology
         self.required_features = [
             'HighBP', 'HighChol', 'CholCheck', 'BMI', 'Smoker', 'Stroke',
             'Diabetes', 'PhysActivity', 'Fruits', 'Veggies', 'HvyAlcoholConsump',
@@ -18,25 +18,21 @@ class ClinicalFeatureEngineer:
     def compute_bmi_metrics(self, weight_kg, height_cm):
         """Calculates exact BMI and returns clinical classification boundaries."""
         if height_cm <= 0 or weight_kg <= 0:
-            return 0.0, "Unknown Parameters", "Gray"
+            return 0.0, "Unknown Parameters"
 
         height_m = height_cm / 100.0
         bmi = float(weight_kg / (height_m ** 2))
 
         if bmi < 18.5:
-            category = "Underweight (Increased Clinical Risk)"
-            color = "Orange"
+            category = "Underweight (Increased Risk)"
         elif 18.5 <= bmi < 25.0:
             category = "Normal Weight (Optimal Range)"
-            color = "Green"
         elif 25.0 <= bmi < 30.0:
             category = "Overweight (Monitored Base)"
-            color = "Yellow"
         else:
             category = "Obese (Severe Cardiovascular Risk Factor)"
-            color = "Red"
 
-        return round(bmi, 2), category, color
+        return round(bmi, 2), category
 
     def compute_engineered_metrics(self, raw_df):
         """Maps full 21-input arrays to deep structural interaction metrics."""
@@ -54,7 +50,5 @@ class ClinicalFeatureEngineer:
             df['Stroke'] + df['Diabetes'] + df['DiffWalk']
         ).astype(float)
 
-        # Ensure exact column preservation order matching training matrices
         extended_columns = self.required_features + ['BMI_BP_Interaction', 'Health_Risk_Score']
         return df[extended_columns]
-
