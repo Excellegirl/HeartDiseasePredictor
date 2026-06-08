@@ -1,0 +1,40 @@
+Patient Age,Biological Sex,Ethnicity Class,Body Mass Index (BMI) Metric,Diagnosed Hypertension History (High BP),Diagnosed Hypercholesterolemia History (High Cholesterol),Active Smoking History,12-Lead ECG Signal Record Target Upload Container (.dat / .hea),Generated Diagnostic Intelligence Summary Report Document,timestamp
+45.9,Female,Hispanic,26.5,false,true,true,,,2026-06-08 18:22:22.091816
+45.9,Female,Hispanic,8,false,true,true,,"'======================================
+HEART DISEASE PREDICTION RESULT
+======================================
+Prediction: LOW RISK
+Probability Score: 30.0%
+Risk Category: Severe Cardiovascular Risk
+Model Confidence: Strong
+
+======================================
+KEY RISK CONTRIBUTORS (SHAP)
+======================================
++ High Blood Pressure (+25%)
++ Elevated Body Mass Index (+20%)
++ Active Smoking History (+15%)
+
+
+======================================
+ECG INTERPRETATION
+======================================
+Grad-CAM++ analysis detected abnormal ST-segment patterns and irregular rhythm regions contributing to elevated risk.
+
+======================================
+CLINICAL INTERPRETATION
+======================================
+The patient demonstrates elevated cardiovascular risk due to hypertension, obesity, smoking behavior, and ECG abnormalities.
+
+======================================
+RECOMMENDATIONS
+======================================
+• Cardiovascular specialist review advised.
+• Lifestyle modification recommended.
+• Monitor blood pressure regularly.
+• Reduce smoking/alcohol intake.
+
+======================================
+REGULATORY & COMPLIANCE NOTICE
+======================================
+This tool is not a medical diagnosis system. Please consult a qualified physician for clinical care planning.",2026-06-08 18:23:34.933625
