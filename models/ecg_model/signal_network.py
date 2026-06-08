@@ -1,3 +1,7 @@
+"""
+1D Convolutional Neural Network Architecture for Multi-Lead ECG Processing.
+Designed to ingest high-resolution biological signals and output diagnostic classifications.
+"""
 import tensorflow as tf
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Input, Conv1D, BatchNormalization, MaxPooling1D, GlobalAveragePooling1D, Dense, \
@@ -10,7 +14,10 @@ class ECG1DCNNNetwork:
         self.input_channels = input_channels
 
     def construct_network(self, return_embedding=False):
-
+        """
+        Constructs the 1D-CNN signal processing branch.
+        Set return_embedding=True to route outputs into late multi-modal fusion networks.
+        """
         input_layer = Input(shape=(self.time_steps, self.input_channels), name="ECG_Signal_Input")
 
         # Convolutional Block 1
