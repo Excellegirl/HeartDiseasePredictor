@@ -1,3 +1,7 @@
+"""
+Advanced Architectural Feature Engineering Engine for Clinical Profiles.
+Computes multi-modal interaction terms and aggregated risk health profiles.
+"""
 import pandas as pd
 import numpy as np
 
