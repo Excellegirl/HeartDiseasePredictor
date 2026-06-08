@@ -1,3 +1,7 @@
+"""
+Multi-Modal Late-Fusion Architectural Network Blueprint.
+Fuses high-dimensional signal embeddings with clinical metrics to optimize prediction accuracy.
+"""
 import tensorflow as tf
 from tensorflow.keras.models import Model
 from tensorflow.keras.layers import Concatenate, Dense, Dropout, BatchNormalization
