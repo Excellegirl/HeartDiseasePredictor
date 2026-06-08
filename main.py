@@ -1,3 +1,7 @@
+"""
+Unified Production Execution and Optimization Framework.
+Handles training across all operational modes and ensures clean model serialization.
+"""
 import os
 import numpy as np
 import pandas as pd
