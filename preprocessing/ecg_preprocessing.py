@@ -1,3 +1,7 @@
+"""
+Production Bio-Signal Telemetry Processing Engine.
+Parses multi-lead ECG waveforms and processes diagnostic statements into clean targets.
+"""
 import os
 import ast
 import numpy as np
