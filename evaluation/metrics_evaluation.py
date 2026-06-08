@@ -15,7 +15,6 @@ class ClinicalEvaluationEngine:
         """
         Runs validation checks against target labels and saves performance logs.
         """
-        # Convert continuous probabilities into binary metrics using a standard 0.5 threshold
         binary_predictions = (prediction_probabilities >= 0.5).astype(int)
 
         auc_score = roc_auc_score(true_labels, prediction_probabilities)
